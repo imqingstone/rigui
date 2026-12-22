@@ -359,7 +359,8 @@
     const dots = (cls, pts, r) => pts.map(([x, y]) => `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`).join('');
     if (season === 'spring') return dots('g-blossom', [[286, 84], [300, 98], [314, 78], [326, 94], [304, 64], [318, 66], [292, 100], [330, 82], [52, 122], [64, 116], [70, 126]], 3.2)
       + '<path class="g-bird" d="M150,40 q6,-6 12,0 q6,-6 12,0"/><path class="g-bird" d="M190,56 q5,-5 10,0 q5,-5 10,0"/>';
-    if (season === 'summer') return dots('g-firefly', [[90, 150], [140, 156], [118, 146], [200, 170], [158, 164], [84, 162]], 2.2);
+    if (season === 'summer') return [[300, 100], [322, 78], [58, 136], [150, 124], [232, 122], [112, 150], [200, 166], [286, 142]]
+      .map(([x, y]) => `<g class="g-firefly"><circle class="g-ff-halo" cx="${x}" cy="${y}" r="7"/><circle class="g-ff-core" cx="${x}" cy="${y}" r="2.8"/></g>`).join('');
     if (season === 'autumn') return [[150, 172, 20], [196, 176, -30], [286, 166, 40], [326, 170, -15], [80, 176, 60]]
       .map(([x, y, a]) => `<ellipse class="g-fallen" cx="${x}" cy="${y}" rx="5" ry="2.5" transform="rotate(${a} ${x} ${y})"/>`).join('');
     if (season === 'winter') return '<path class="g-snow" d="M18,93 L46,73 L74,93 Q46,84 18,93 Z"/>'
