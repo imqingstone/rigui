@@ -121,6 +121,19 @@ footer p{margin:0 0 6px}
 .garden .g-stem{stroke:#6f8a5c;stroke-width:1.5}.garden .g-flower{fill:#c98a8a}
 .garden .g-stone{fill:#a39a8a}.garden .g-dial{fill:#d8ccb4;stroke:var(--stone)}
 .garden .g-lantern{fill:#d9893b;stroke:var(--stone)}.garden .g-moon{fill:#f3e3b0}
+.garden .g-blossom{fill:#e9a8b4}.garden .g-bird{stroke:var(--stone);stroke-width:1.6;fill:none;stroke-linecap:round}
+.garden .season-summer .g-leaf{fill:#4f7a46;opacity:.95}
+.garden .season-summer .g-sky{fill:#e9ead8}.garden .season-summer .g-hill{fill:#dcdcbf}
+.garden .g-ff-halo{fill:#f1d64a;opacity:.45}.garden .g-ff-core{fill:#fff3a6;stroke:#b8952a;stroke-width:.8}
+.garden .g-firefly{animation:g-blink 2.4s ease-in-out infinite}
+.garden .g-firefly:nth-of-type(2n){animation-delay:.8s}.garden .g-firefly:nth-of-type(3n){animation-delay:1.6s}
+@keyframes g-blink{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.garden .g-firefly{animation:none}}
+.garden .season-autumn .g-leaf{fill:#c9873e}.garden .season-autumn .g-leaf:nth-of-type(2n){fill:#b25a3c}
+.garden .g-fallen{fill:#c9873e}.garden .g-fallen:nth-of-type(2n){fill:#b25a3c}
+.garden .season-winter .g-sky{fill:#eef0ee}.garden .season-winter .g-leaf{fill:#7d8f76}
+.garden .g-frost{fill:#ffffff;opacity:.45}.garden .g-snow{fill:#ffffff}
+.garden .g-glow{fill:#f2b35c;opacity:.28}
 .garden-text{font-size:14px;margin:8px 0 0;line-height:1.7}
 .grid{display:grid;gap:6px}
 .grid.terms{grid-template-columns:repeat(4,1fr)}

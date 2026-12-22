@@ -195,6 +195,10 @@ const RG_ENGINE = (function (D, TERMS) {
     const next = D.GARDEN.find(g => best < g.at) || null;
     return { have, next };
   }
+  // 庭院長齊之後才換季：回傳要畫的季節，還沒長齊時回傳 null
+  function gardenSeason(best, season) {
+    return best >= D.GARDEN[D.GARDEN.length - 1].at && D.GARDEN_SEASONS[season] ? season : null;
+  }
 
   // ---------- 日出日落（NOAA 的近似算法，誤差約數分鐘） ----------
   // 回傳當地時間的小時數，例如 6.5 代表 6:30
@@ -282,7 +286,7 @@ const RG_ENGINE = (function (D, TERMS) {
     ].join('\n');
   }
 
-  return { HOUR_IDS, cellScore, iconFor, suitFor, termRange, streakInfo, garden, sunTimes, isDark, taiwanDate, dayNumber, addDays, termOn, hash, rng, travelerFor, makePuzzle, shareText, evaluate, solve, newBoard, place, remove, tray, placedAt, rankFor, needInit, needStep, needOk };
+  return { HOUR_IDS, cellScore, iconFor, suitFor, termRange, streakInfo, garden, gardenSeason, sunTimes, isDark, taiwanDate, dayNumber, addDays, termOn, hash, rng, travelerFor, makePuzzle, shareText, evaluate, solve, newBoard, place, remove, tray, placedAt, rankFor, needInit, needStep, needOk };
 })(typeof RG_DATA !== 'undefined' ? RG_DATA : require('./data.js'),
   typeof SISHI_TERMS !== 'undefined' ? SISHI_TERMS : require('./terms.js'));
 

@@ -389,6 +389,17 @@ test('庭院：依歷來最長的連續天數成長，中斷不會變少', () =>
   ['tree', 'lamp', 'bench'].forEach(id => assert.ok(D.GARDEN.some(g => g.id === id), '規格要求的 ' + id));
 });
 
+test('庭院：長齊之後才跟著節氣換季', () => {
+  ['spring', 'summer', 'autumn', 'winter'].forEach(se => {
+    assert.ok(D.GARDEN_SEASONS[se], se);
+    assert.strictEqual(E.gardenSeason(29, se), null);
+    assert.strictEqual(E.gardenSeason(30, se), se);
+    assert.strictEqual(E.gardenSeason(45, se), se);
+  });
+  assert.strictEqual(E.gardenSeason(30, E.termOn('2026-12-22').season), 'winter');
+  assert.strictEqual(E.gardenSeason(30, E.termOn('2027-04-01').season), 'spring');
+});
+
 // ---------- 里程碑 4 ----------
 test('日出日落：臺北的近似值落在合理範圍', () => {
   const near = (h, hh, mm) => Math.abs(h - (hh + mm / 60)) <= 8 / 60;
