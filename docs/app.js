@@ -334,11 +334,13 @@
   const TERM_ORDER = Object.keys(D.TERM_SEASON); // 立春到大寒
   const md = d => { const [, m, dd] = d.split('-').map(Number); return `${m}/${dd}`; };
 
-  function drawGarden(have) {
+  function drawGarden(have, season) {
     const on = id => have.some(g => g.id === id);
-    let h = '<rect class="g-sky" x="0" y="0" width="360" height="190"/>'
+    let h = `<g class="${season ? 'season-' + season : ''}">`
+      + '<rect class="g-sky" x="0" y="0" width="360" height="190"/>'
       + '<path class="g-hill" d="M0,112 C60,92 120,104 180,96 C240,88 300,102 360,92 L360,190 L0,190 Z"/>'
-      + '<ellipse class="g-ground" cx="180" cy="160" rx="170" ry="26"/>';
+      + '<ellipse class="g-ground" cx="180" cy="160" rx="170" ry="26"/>'
+      + (season === 'winter' ? '<ellipse class="g-frost" cx="180" cy="160" rx="170" ry="26"/>' : '');
     if (on('moon')) h += '<circle class="g-moon" cx="318" cy="34" r="16"/>';
     if (on('pavilion')) h += '<path class="g-ink" d="M22,124 L22,92 M70,124 L70,92 M14,94 L46,72 L78,94 Z"/><path class="g-roof" d="M14,94 L46,72 L78,94 Z"/>';
     if (on('fence')) { for (let x = 92; x <= 268; x += 11) h += `<line class="g-bamboo" x1="${x}" y1="138" x2="${x}" y2="112"/>`; h += '<line class="g-bamboo" x1="88" y1="120" x2="272" y2="120"/><line class="g-bamboo" x1="88" y1="131" x2="272" y2="131"/>'; }
@@ -348,18 +350,36 @@
     if (on('bench')) h += '<rect class="g-stone" x="214" y="150" width="40" height="8" rx="2"/><rect class="g-stone" x="218" y="158" width="6" height="10"/><rect class="g-stone" x="244" y="158" width="6" height="10"/>';
     if (on('lamp')) h += '<line class="g-ink" x1="272" y1="170" x2="272" y2="132"/><rect class="g-lantern" x="265" y="118" width="14" height="16" rx="5"/>';
     if (on('dial')) h += '<rect class="g-stone" x="172" y="138" width="16" height="26"/><ellipse class="g-dial" cx="180" cy="136" rx="26" ry="8"/><line class="g-ink" x1="180" y1="136" x2="194" y2="128"/>';
+    h += seasonLayer(season) + '</g>';
     $('garden').innerHTML = h;
+  }
+
+  // 換季的點綴（庭院長齊之後才畫）
+  function seasonLayer(season) {
+    const dots = (cls, pts, r) => pts.map(([x, y]) => `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`).join('');
+    if (season === 'spring') return dots('g-blossom', [[286, 84], [300, 98], [314, 78], [326, 94], [304, 64], [318, 66], [292, 100], [330, 82], [52, 122], [64, 116], [70, 126]], 3.2)
+      + '<path class="g-bird" d="M150,40 q6,-6 12,0 q6,-6 12,0"/><path class="g-bird" d="M190,56 q5,-5 10,0 q5,-5 10,0"/>';
+    if (season === 'summer') return dots('g-firefly', [[90, 150], [140, 156], [118, 146], [200, 170], [158, 164], [84, 162]], 2.2);
+    if (season === 'autumn') return [[150, 172, 20], [196, 176, -30], [286, 166, 40], [326, 170, -15], [80, 176, 60]]
+      .map(([x, y, a]) => `<ellipse class="g-fallen" cx="${x}" cy="${y}" rx="5" ry="2.5" transform="rotate(${a} ${x} ${y})"/>`).join('');
+    if (season === 'winter') return '<path class="g-snow" d="M18,93 L46,73 L74,93 Q46,84 18,93 Z"/>'
+      + '<path class="g-snow" d="M276,80 Q296,66 310,72 Q326,62 342,82 Q322,76 310,80 Q292,74 276,80 Z"/>'
+      + '<path class="g-snow" d="M290,54 Q309,44 328,56 Q309,52 290,54 Z"/>'
+      + '<path class="g-snow" d="M47,116 Q62,108 77,114 Q62,113 47,116 Z"/>'
+      + '<circle class="g-glow" cx="272" cy="126" r="16"/>';
+    return '';
   }
 
   function renderCollect() {
     const dates = Object.keys(store.history);
     const st = E.streakInfo(dates, today);
     const g = E.garden(st.best);
-    drawGarden(g.have);
+    const gs = E.gardenSeason(st.best, E.termOn(today).season);
+    drawGarden(g.have, gs);
     $('garden-desc').textContent = (dates.length
       ? `連續 ${st.current} 天，最長 ${st.best} 天。庭院裡有：${g.have.map(x => x.name).join('、')}。`
       : '庭院還空著。玩今日一題，連續的天數越多，庭院就會長出越多東西。')
-      + (g.next ? `連續 ${g.next.at} 天會長出「${g.next.name}」。` : '庭院已經長齊了。') + '中斷了也不會清空，只是暫停成長。';
+      + (g.next ? `連續 ${g.next.at} 天會長出「${g.next.name}」。` : '庭院已經長齊了，' + (gs ? `現在跟著節氣換季：${D.SEASONS[gs].name}天，${D.GARDEN_SEASONS[gs]}` : '之後會跟著節氣換季。')) + '中斷了也不會清空，只是暫停成長。';
 
     const got = store.terms;
     $('term-count').textContent = `${Object.keys(got).length}／24`;

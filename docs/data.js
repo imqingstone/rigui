@@ -142,6 +142,13 @@ const RG_DATA = {
     { at: 21, id: 'pavilion', name: '涼亭' },
     { at: 30, id: 'moon', name: '滿月' }
   ],
+  // 庭院長齊之後（最長連續達到最後一項）才會跟著今天的節氣換季，當作獎勵
+  GARDEN_SEASONS: {
+    spring: '樹上開了粉色的小花，兩隻燕子從天上飛過。',
+    summer: '樹葉轉成深綠，螢火蟲在花圃邊一閃一閃。',
+    autumn: '樹葉轉成黃色和紅色，地上落了幾片葉子。',
+    winter: '樹梢和涼亭屋頂積了一層雪，地上結了霜，燈籠亮了起來。'
+  },
 
   // 里程碑 1：固定一題（保留給測試）
   FIXED: { date: '2026-11-07', term: '立冬', season: 'winter', traveler: 'scholar',
